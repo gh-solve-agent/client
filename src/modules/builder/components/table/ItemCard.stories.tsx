@@ -31,14 +31,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Video: Story = {
   play: async ({ canvasElement }) => {
-    expect(canvasElement.querySelector('.lucide-clapperboard')).toBeVisible();
+    await expect(
+      canvasElement.querySelector('.lucide-clapperboard'),
+    ).toBeVisible();
   },
 };
 
 export const File: Story = {
   args: { item: file('data.bin', 'application/octet-stream') },
   play: async ({ canvasElement }) => {
-    expect(canvasElement.querySelector('.lucide-file')).toBeVisible();
+    await expect(canvasElement.querySelector('.lucide-file')).toBeVisible();
   },
 };
 
@@ -49,9 +51,11 @@ export const WithThumbnail: Story = {
   args: { thumbnailUrl },
   play: async ({ canvasElement }) => {
     const image = within(canvasElement).getByRole('img', { name: 'video.mp4' });
-    expect(image).toHaveAttribute('src', thumbnailUrl);
-    expect(image).toBeVisible();
-    expect(canvasElement.querySelector('.lucide-clapperboard')).toBeNull();
+    await expect(image).toHaveAttribute('src', thumbnailUrl);
+    await expect(image).toBeVisible();
+    await expect(
+      canvasElement.querySelector('.lucide-clapperboard'),
+    ).toBeNull();
   },
 };
 

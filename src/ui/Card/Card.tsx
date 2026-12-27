@@ -67,7 +67,7 @@ export type CardProps = {
   content?: string | JSX.Element | JSX.Element[];
 
   type?: CardThumbnailProps['type'];
-  mimetype?: CardThumbnailProps['mimetype'];
+  mimetype?: string;
 
   CardLink?: ({ children }: { children: ReactNode }) => ReactNode;
 
